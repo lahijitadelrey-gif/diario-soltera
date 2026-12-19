@@ -233,8 +233,9 @@ footer p { max-width: 70ch; margin-inline: auto; }
 .sec:hover, .sec:focus-visible { transform: translateY(-6px); }
 .sec.on { background: var(--paper); box-shadow: var(--shadow); }
 .sec.on .ring { border-color: var(--hot); }
-.sec-hint { font-size: 14px; color: var(--ink-soft); margin-top: 18px; }
-.sec-panel { max-width: 760px; margin: 26px auto 0; background: var(--paper); border: 2px solid var(--gold); border-radius: 24px; padding: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; text-align: left; align-items: center; box-shadow: var(--shadow); animation: pop .35s ease; }
+.sec-hint { font-size: 16px; font-weight: 700; color: var(--hot); margin-top: 22px; }
+.sec-panel { grid-column: 1 / -1; }
+.sec-panel { width: 100%; max-width: 760px; justify-self: center; margin: 4px auto 0; background: var(--paper); border: 2px solid var(--gold); border-radius: 24px; padding: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; text-align: left; align-items: center; box-shadow: var(--shadow); animation: pop .35s ease; }
 .sec-panel[hidden] { display: none; }
 .sec-panel img { width: 100%; border-radius: 18px; aspect-ratio: 1; object-fit: cover; }
 .sec-panel h3 { font-size: 28px; }
@@ -310,8 +311,6 @@ footer p { max-width: 70ch; margin-inline: auto; }
       <span class="badge b1">56 páginas</span>
       <span class="badge b2">Interactivo</span>
     </div>
-    <p class="sec-hint">Toca una sección para ver qué incluye.</p>
-    <div class="sec-panel" id="secPanel" hidden aria-live="polite"></div>
   </div>
 </section>
 
@@ -339,12 +338,14 @@ footer p { max-width: 70ch; margin-inline: auto; }
     <p class="eyebrow">El producto principal</p>
     <h2 class="h2" style="margin-top:12px">Cinco Secciones Para Ordenar Tu Vida</h2>
     <p class="lede">El Diario De Una Soltera te acompaña por cinco áreas de tu vida. Cada una abre con una bienvenida que te motiva y una intención que escribes tú, y sigue con páginas guiadas y páginas libres, para que avances a tu ritmo.</p>
+    <p class="sec-hint">👇 Toca una sección para ver qué incluye.</p>
     <div class="sections">
       <button type="button" class="sec" data-sec="finanzas" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_finanzas.webp" width="480" height="480" alt="Ilustración de la sección Finanzas"></div><h3>Finanzas</h3><p>Ordenar tu dinero también es una forma de quererte.</p></button>
       <button type="button" class="sec" data-sec="dios" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_dios.webp" width="480" height="480" alt="Ilustración de la sección Dios"></div><h3>Dios</h3><p>Un espacio de calma para hablar, agradecer y escuchar.</p></button>
       <button type="button" class="sec" data-sec="metas" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_metas.webp" width="480" height="480" alt="Ilustración de la sección Metas"></div><h3>Metas</h3><p>Pasos pequeños, escritos y con sentido.</p></button>
       <button type="button" class="sec" data-sec="viajes" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_viajes.webp" width="480" height="480" alt="Ilustración de la sección Viajes"></div><h3>Viajes</h3><p>Los lugares que quieres conocer, empezando contigo.</p></button>
       <button type="button" class="sec" data-sec="suenos" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_suenos.webp" width="480" height="480" alt="Ilustración de la sección Sueños"></div><h3>Sueños</h3><p>Lo que deseas, escrito con nombre propio.</p></button>
+      <div class="sec-panel" id="secPanel" hidden aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -560,7 +561,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
         </details></div></div>
       <a class="btn" href="https://wa.me/" data-buy data-wa="Hola, quiero el pack El Diario De Una Soltera" target="_blank" rel="noopener">Comprar El Pack Ahora</a>
       <p class="fine">Pago seguro con Hotmart. Garantía de 7 días.</p>
-      <a class="btn ghost wa-btn" href="https://wa.me/" data-wa="CARTA" target="_blank" rel="noopener" style="margin-top:12px">Pide Una Carta De Regalo Por WhatsApp</a>
+      <a class="btn ghost wa-btn" href="https://wa.me/" data-wa-to="573135440979" data-wa="CARTA" target="_blank" rel="noopener" style="margin-top:12px">Pide Una Carta De Regalo Por WhatsApp</a>
       <p class="fine">Escribe CARTA y te enviamos una carta gratis para que conozcas el estilo.</p>
     </div>
   </div>
@@ -642,7 +643,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     var text = encodeURIComponent(a.getAttribute("data-wa"));
-    a.href = "https://wa.me/" + (WA_NUMBER ? WA_NUMBER : "") + "?text=" + text;
+    a.href = "https://wa.me/" + (a.getAttribute("data-wa-to") || WA_NUMBER || "") + "?text=" + text;
   });
   if (HOTMART_URL) {
     document.querySelectorAll("[data-buy]").forEach(function (a) { a.href = HOTMART_URL; });
@@ -705,8 +706,12 @@ footer p { max-width: 70ch; margin-inline: auto; }
       b.classList.add("on"); b.setAttribute("aria-expanded", "true");
       panel.setAttribute("data-k", k);
       panel.innerHTML = '<img src="img/s_' + k + '.webp" alt="Ilustración de la sección ' + esc(d[0]) + '" width="480" height="480"><div><h3>' + esc(d[0]) + '</h3><p class="quote">' + esc(d[1]) + '</p><ol>' + d[2].map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ol></div>";
+      var grid = panel.parentNode, all = Array.prototype.slice.call(btns), i = all.indexOf(b);
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
+      var last = Math.min(all.length - 1, (Math.floor(i / cols) + 1) * cols - 1);
+      all[last].insertAdjacentElement("afterend", panel);
       panel.hidden = false; track("ViewContent", { content_name: "Seccion " + d[0] });
-      if (!reduce) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (!reduce) panel.scrollIntoView({ behavior: "smooth", block: "center" });
     }); });
     // estados de ánimo
     var MOOD = {
