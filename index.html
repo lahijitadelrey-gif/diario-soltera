@@ -222,6 +222,49 @@ footer p { max-width: 70ch; margin-inline: auto; }
 .wa-float { position: fixed; right: 16px; bottom: 18px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
 .wa-float svg { width: 30px; height: 30px; fill: #fff; }
 @media (max-width: 760px) { .wa-float { bottom: 86px; } }
+
+/* ---- Interactividad ---- */
+.progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--hot); z-index: 60; transition: width .1s linear; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.hero-art img { animation: floaty 6s ease-in-out infinite; transition: transform .25s ease; will-change: transform; }
+@keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.sec { cursor: pointer; background: none; border: 0; font: inherit; color: inherit; padding: 8px 4px; border-radius: 18px; transition: transform .25s ease, background .25s ease; }
+.sec:hover, .sec:focus-visible { transform: translateY(-6px); }
+.sec.on { background: var(--paper); box-shadow: var(--shadow); }
+.sec.on .ring { border-color: var(--hot); }
+.sec-hint { font-size: 14px; color: var(--ink-soft); margin-top: 18px; }
+.sec-panel { max-width: 760px; margin: 26px auto 0; background: var(--paper); border: 2px solid var(--gold); border-radius: 24px; padding: 22px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; text-align: left; align-items: center; box-shadow: var(--shadow); animation: pop .35s ease; }
+.sec-panel[hidden] { display: none; }
+.sec-panel img { width: 100%; border-radius: 18px; aspect-ratio: 1; object-fit: cover; }
+.sec-panel h3 { font-size: 28px; }
+.sec-panel .quote { font-family: var(--f-italic); font-style: italic; font-size: 21px; color: var(--hot); margin: 6px 0 12px; }
+.sec-panel ol { padding-left: 22px; columns: 2; column-gap: 24px; font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+@keyframes pop { from { opacity: 0; transform: scale(.97) translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .sec-panel { grid-template-columns: 1fr; text-align: center; } .sec-panel img { max-width: 220px; margin: 0 auto; } .sec-panel ol { columns: 1; text-align: left; } }
+.mood-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+.chip { border: 2px solid var(--rose); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 10px 18px; font: 700 15px var(--f-body); cursor: pointer; transition: all .2s ease; min-height: 44px; }
+.chip:hover { border-color: var(--hot); transform: translateY(-2px); }
+.chip[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: var(--on-hot); }
+.mood-card { max-width: 640px; margin: 28px auto 0; background: var(--paper); border: 2px solid var(--gold); border-radius: 26px; padding: 24px; display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; text-align: left; box-shadow: var(--shadow); animation: pop .35s ease; }
+.mood-card[hidden] { display: none; }
+.mood-card img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+.mood-card h3 { font-size: 24px; }
+.mood-card p { margin: 8px 0 14px; color: var(--ink-soft); }
+@media (max-width: 560px) { .mood-card { grid-template-columns: 1fr; text-align: center; } .mood-card img { margin: 0 auto; } }
+.peek img { cursor: zoom-in; transition: transform .25s ease; }
+.peek img:hover { transform: scale(1.03); }
+.lb { position: fixed; inset: 0; background: rgba(30, 14, 18, .88); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+.lb.open { display: flex; }
+.lb figure { margin: 0; max-width: min(560px, 92vw); text-align: center; color: #fff; }
+.lb img { max-height: 80vh; max-width: 100%; border-radius: 12px; background: #fff; }
+.lb figcaption { margin-top: 10px; font-size: 15px; }
+.lb button { position: absolute; background: rgba(255,255,255,.16); border: 0; color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 26px; cursor: pointer; }
+.lb .x { top: 14px; right: 14px; } .lb .pv { left: 12px; top: 50%; } .lb .nx { right: 12px; top: 50%; }
+.btn { position: relative; }
+.btn.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid var(--hot); animation: ring 2.4s ease-out infinite; pointer-events: none; }
+@keyframes ring { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .hero-art img, .btn.pulse::after { animation: none; } .sec-panel, .mood-card { animation: none; } }
 </style>
 
 <meta name="description" content="Diario de vida interactivo de 56 páginas con 3 bonos: un cuaderno para sanar, 30 cartas para cada estado de ánimo y una mini-guía de citas contigo misma.">
@@ -241,6 +284,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
   </div>
 </header>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <main id="inicio">
 <!-- 1. Hook, headline y subheadline -->
 <section class="hero">
@@ -256,8 +300,8 @@ footer p { max-width: 70ch; margin-inline: auto; }
       <p class="price-note">Pack completo de 4 archivos por <strong data-price>USD 17,99</strong>. Compra segura con Hotmart.</p>
       <p class="wa-line">¿Tienes dudas? <a href="https://wa.me/" data-wa="Hola, tengo una duda sobre El Diario De Una Soltera" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></p>
       <ul class="trust">
-        <li>113 páginas en total</li>
-        <li>Más de 500 espacios para escribir y marcar</li>
+        <li><span data-count="113">113</span> páginas en total</li>
+        <li>Más de <span data-count="500">500</span> espacios para escribir y marcar</li>
         <li>Garantía de 7 días</li>
       </ul>
     </div>
@@ -266,11 +310,13 @@ footer p { max-width: 70ch; margin-inline: auto; }
       <span class="badge b1">56 páginas</span>
       <span class="badge b2">Interactivo</span>
     </div>
+    <p class="sec-hint">Toca una sección para ver qué incluye.</p>
+    <div class="sec-panel" id="secPanel" hidden aria-live="polite"></div>
   </div>
 </section>
 
 <!-- 2. Problema -->
-<section class="band alt">
+<section data-rv class="band alt">
   <div class="wrap center">
     <p class="eyebrow">Te lo digo de mujer a mujer</p>
     <h2 class="h2" style="margin-top:12px">¿Alguno De Estos Momentos Te Suena?</h2>
@@ -288,22 +334,22 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 4. Solución y mecanismo -->
-<section class="band" id="diario">
+<section data-rv class="band" id="diario">
   <div class="wrap center">
     <p class="eyebrow">El producto principal</p>
     <h2 class="h2" style="margin-top:12px">Cinco Secciones Para Ordenar Tu Vida</h2>
     <p class="lede">El Diario De Una Soltera te acompaña por cinco áreas de tu vida. Cada una abre con una bienvenida que te motiva y una intención que escribes tú, y sigue con páginas guiadas y páginas libres, para que avances a tu ritmo.</p>
     <div class="sections">
-      <div class="sec"><div class="ring"><img src="img/s_finanzas.webp" width="480" height="480" alt="Ilustración de la sección Finanzas"></div><h3>Finanzas</h3><p>Ordenar tu dinero también es una forma de quererte.</p></div>
-      <div class="sec"><div class="ring"><img src="img/s_dios.webp" width="480" height="480" alt="Ilustración de la sección Dios"></div><h3>Dios</h3><p>Un espacio de calma para hablar, agradecer y escuchar.</p></div>
-      <div class="sec"><div class="ring"><img src="img/s_metas.webp" width="480" height="480" alt="Ilustración de la sección Metas"></div><h3>Metas</h3><p>Pasos pequeños, escritos y con sentido.</p></div>
-      <div class="sec"><div class="ring"><img src="img/s_viajes.webp" width="480" height="480" alt="Ilustración de la sección Viajes"></div><h3>Viajes</h3><p>Los lugares que quieres conocer, empezando contigo.</p></div>
-      <div class="sec"><div class="ring"><img src="img/s_suenos.webp" width="480" height="480" alt="Ilustración de la sección Sueños"></div><h3>Sueños</h3><p>Lo que deseas, escrito con nombre propio.</p></div>
+      <button type="button" class="sec" data-sec="finanzas" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_finanzas.webp" width="480" height="480" alt="Ilustración de la sección Finanzas"></div><h3>Finanzas</h3><p>Ordenar tu dinero también es una forma de quererte.</p></button>
+      <button type="button" class="sec" data-sec="dios" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_dios.webp" width="480" height="480" alt="Ilustración de la sección Dios"></div><h3>Dios</h3><p>Un espacio de calma para hablar, agradecer y escuchar.</p></button>
+      <button type="button" class="sec" data-sec="metas" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_metas.webp" width="480" height="480" alt="Ilustración de la sección Metas"></div><h3>Metas</h3><p>Pasos pequeños, escritos y con sentido.</p></button>
+      <button type="button" class="sec" data-sec="viajes" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_viajes.webp" width="480" height="480" alt="Ilustración de la sección Viajes"></div><h3>Viajes</h3><p>Los lugares que quieres conocer, empezando contigo.</p></button>
+      <button type="button" class="sec" data-sec="suenos" aria-controls="secPanel" aria-expanded="false"><div class="ring"><img src="img/s_suenos.webp" width="480" height="480" alt="Ilustración de la sección Sueños"></div><h3>Sueños</h3><p>Lo que deseas, escrito con nombre propio.</p></button>
     </div>
   </div>
 </section>
 
-<section class="band paper">
+<section data-rv class="band paper">
   <div class="wrap split">
     <div class="stack">
       <p class="eyebrow">Qué trae el diario</p>
@@ -312,7 +358,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
         <li>Carta de bienvenida con tu nombre y un índice con enlaces a cada sección.</li>
         <li>Cinco secciones de 10 páginas cada una, con ilustraciones en cada sección.</li>
         <li>Páginas guiadas con preguntas y páginas completamente libres.</li>
-        <li>Más de 500 espacios para escribir y marcar, directamente en el archivo.</li>
+        <li>Más de <span data-count="500">500</span> espacios para escribir y marcar, directamente en el archivo.</li>
         <li>Cierre del diario, carta final y certificado de tu proceso.</li>
       </ul>
     </div>
@@ -324,7 +370,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 5. Prueba: vista previa real -->
-<section class="band alt" id="adentro">
+<section data-rv class="band alt" id="adentro">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">Mira antes de decidir</p>
@@ -346,8 +392,29 @@ footer p { max-width: 70ch; margin-inline: auto; }
   </div>
 </section>
 
+<!-- Estado de ánimo -->
+<section data-rv class="band alt" id="animo">
+  <div class="wrap center">
+    <p class="eyebrow">Una carta para cada día</p>
+    <h2 class="h2" style="margin-top:12px">¿Cómo Te Sientes Hoy?</h2>
+    <p class="lede">Elige un estado y mira qué cartas te esperan dentro de las 30 Cartas Para La Mujer.</p>
+    <div class="mood-chips" id="moodChips" role="group" aria-label="Estados de ánimo">
+      <button class="chip" type="button" data-m="sola" aria-pressed="false">Me siento sola</button>
+      <button class="chip" type="button" data-m="ex" aria-pressed="false">Extraño a mi ex</button>
+      <button class="chip" type="button" data-m="cansada" aria-pressed="false">Estoy cansada</button>
+      <button class="chip" type="button" data-m="dudo" aria-pressed="false">Dudo de mí</button>
+      <button class="chip" type="button" data-m="rendirme" aria-pressed="false">Quiero rendirme</button>
+      <button class="chip" type="button" data-m="feliz" aria-pressed="false">Estoy feliz</button>
+      <button class="chip" type="button" data-m="miedo" aria-pressed="false">Tengo miedo al futuro</button>
+      <button class="chip" type="button" data-m="perdonar" aria-pressed="false">Necesito perdonarme</button>
+      <button class="chip" type="button" data-m="nuevo" aria-pressed="false">Quiero empezar de nuevo</button>
+    </div>
+    <div class="mood-card" id="moodCard" hidden aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- Carta de muestra -->
-<section class="band paper" id="muestra">
+<section data-rv class="band paper" id="muestra">
   <div class="wrap center">
     <p class="eyebrow">Una muestra</p>
     <h2 class="h2" style="margin-top:12px">Lee Una Carta Antes De Decidir</h2>
@@ -365,7 +432,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 6. Bonos -->
-<section class="band" id="bonos">
+<section data-rv class="band" id="bonos">
   <div class="wrap center">
     <p class="eyebrow">Y además, 3 bonos incluidos</p>
     <h2 class="h2" style="margin-top:12px">Para Sanar, Salir Contigo Y Sentirte Acompañada</h2>
@@ -397,7 +464,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- Primera semana -->
-<section class="band paper">
+<section data-rv class="band paper">
   <div class="wrap center">
     <p class="eyebrow">Sin complicarte</p>
     <h2 class="h2" style="margin-top:12px">Tu Primera Semana Con El Pack</h2>
@@ -412,7 +479,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 7. Beneficios -->
-<section class="band alt">
+<section data-rv class="band alt">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">Lo que te llevas</p>
@@ -430,7 +497,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 8. Objeciones: para quién es -->
-<section class="band paper">
+<section data-rv class="band paper">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">Para que decidas con tranquilidad</p>
@@ -459,7 +526,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 9. Oferta -->
-<section class="band alt" id="oferta">
+<section data-rv class="band alt" id="oferta">
   <div class="wrap center">
     <p class="eyebrow">El pack completo</p>
     <h2 class="h2" style="margin-top:12px">Todo Lo Que Necesitas Para Empezar Hoy</h2>
@@ -500,7 +567,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 10. Cómo funciona -->
-<section class="band">
+<section data-rv class="band">
   <div class="wrap center">
     <p class="eyebrow">Así de simple</p>
     <h2 class="h2" style="margin-top:12px">De Tu Compra A Tu Diario</h2>
@@ -514,7 +581,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 11. FAQ -->
-<section class="band paper" id="preguntas">
+<section data-rv class="band paper" id="preguntas">
   <div class="wrap">
     <div class="center">
       <p class="eyebrow">Preguntas frecuentes</p>
@@ -535,7 +602,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 </section>
 
 <!-- 12. CTA final -->
-<section class="band alt final">
+<section data-rv class="band alt final">
   <div class="wrap">
     <div class="face"><img src="img/rostro_new.webp" width="420" height="420" alt="Ilustración de una mujer con moño rosa escribiendo en su diario"></div>
     <h2>Tu Vida No Empieza Cuando Llega Alguien. Empieza Hoy.</h2>
@@ -587,6 +654,97 @@ footer p { max-width: 70ch; margin-inline: auto; }
   document.querySelectorAll("a[data-wa]:not([data-buy])").forEach(function (a) {
     a.addEventListener("click", function () { track("Lead", { content_name: "Carta gratis" }); });
   });
+
+  // ---- Interactividad ----
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // barra de progreso
+    var bar = document.getElementById("progress");
+    function onScroll() { var h = document.documentElement; var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); if (bar) bar.style.width = (p * 100) + "%"; }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    // aparecer al hacer scroll
+    var rv = document.querySelectorAll("[data-rv]");
+    if ("IntersectionObserver" in window && !reduce) {
+      rv.forEach(function (el) { el.classList.add("reveal"); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+      rv.forEach(function (el) { io.observe(el); });
+    }
+    // contadores
+    var cnt = document.querySelectorAll("[data-count]");
+    if ("IntersectionObserver" in window && !reduce) {
+      var co = new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (!e.isIntersecting) return; co.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute("data-count"), t0 = performance.now();
+        (function step(t) { var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+      }); }, { threshold: 0.6 });
+      cnt.forEach(function (el) { el.textContent = "0"; co.observe(el); });
+    }
+    // portada con inclinación al pasar el cursor
+    var art = document.querySelector(".hero-art img");
+    if (art && !reduce && window.matchMedia("(hover: hover)").matches) {
+      art.parentNode.addEventListener("mousemove", function (e) { var r = art.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; art.style.transform = "perspective(800px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 8) + "deg)"; });
+      art.parentNode.addEventListener("mouseleave", function () { art.style.transform = ""; });
+    }
+    // botón principal con pulso suave
+    var b0 = document.querySelector(".hero .btn"); if (b0 && !reduce) b0.classList.add("pulse");
+    // secciones del diario
+    var SEC = {
+      finanzas: ["Finanzas", "Ordenar mi dinero es una forma de quererme.", ["Mi relación con el dinero", "Presupuesto del mes", "Deudas y compromisos", "Mis metas de ahorro", "Reto de ahorro de 30 días", "Lista de deseos con conciencia", "Mi libertad financiera", "Notas y aprendizajes"]],
+      dios: ["Dios", "En el silencio también se conversa.", ["Mi conversación con Dios", "Gratitud y bendiciones", "Palabra de la semana", "Versículos que me sostienen", "Peticiones y respuestas", "Mi oración por otros", "Perdonar y soltar", "Momentos en que Dios me sostuvo"]],
+      metas: ["Metas", "Lo que escribo, se acerca.", ["Mis metas a corto, mediano y largo plazo", "Mi meta principal", "Plan de los próximos 90 días", "Mi rutina ideal", "Mi semana", "Seguimiento de hábitos", "Mis logros y celebraciones", "Para cuando quiera rendirme"]],
+      viajes: ["Viajes", "El mundo me espera, y yo también a mí.", ["Lugares que sueño conocer", "Plan de mi próximo viaje", "Presupuesto de mi viaje", "Lista de equipaje", "Itinerario día a día", "Recuerdos de viaje", "Viajes que ya hice", "Una postal desde mi destino"]],
+      suenos: ["Sueños", "Soñar también es una forma de planear.", ["Si nada me limitara", "Si no tuviera miedo", "Mi vida ideal en 5 años", "Mi tablero de visión", "Mi lista de sueños", "Diario de sueños", "Un sueño que ya cumplí", "Carta a mi yo del futuro"]]
+    };
+    var panel = document.getElementById("secPanel"), btns = document.querySelectorAll(".sec[data-sec]");
+    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      var k = b.getAttribute("data-sec"), d = SEC[k]; if (!d || !panel) return;
+      var open = !panel.hidden && panel.getAttribute("data-k") === k;
+      btns.forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-expanded", "false"); });
+      if (open) { panel.hidden = true; return; }
+      b.classList.add("on"); b.setAttribute("aria-expanded", "true");
+      panel.setAttribute("data-k", k);
+      panel.innerHTML = '<img src="img/s_' + k + '.webp" alt="Ilustración de la sección ' + esc(d[0]) + '" width="480" height="480"><div><h3>' + esc(d[0]) + '</h3><p class="quote">' + esc(d[1]) + '</p><ol>' + d[2].map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ol></div>";
+      panel.hidden = false; track("ViewContent", { content_name: "Seccion " + d[0] });
+      if (!reduce) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }); });
+    // estados de ánimo
+    var MOOD = {
+      sola: ["Hoy me siento sola", "Hay cartas para los domingos, para las noches largas y para cuando ves parejas felices. No tienes que fingir que no pesa."],
+      ex: ["Extraño a mi ex", "Para el día de aniversario, para cuando quieres escribirle y para cuando ya sigue con su vida. Extrañar también cierra ciclos."],
+      cansada: ["Estoy cansada", "Para las mañanas pesadas y los días en que no das más. Una carta que no te exige ser productiva."],
+      dudo: ["Dudo de mí", "Para cuando te comparas o sientes que no eres suficiente. Una voz que te devuelve a tu valor."],
+      rendirme: ["Quiero rendirme", "Para cuando nada sale bien. Una carta para seguir un día más, solo uno."],
+      feliz: ["Estoy feliz", "Sí, también hay cartas para celebrar. Disfrutar sin miedo también se escribe."],
+      miedo: ["Tengo miedo al futuro", "Para cuando temes quedarte sola o no lograrlo. Una carta que le baja el ruido a la cabeza."],
+      perdonar: ["Necesito perdonarme", "Para soltar la culpa, perdonar a quien te hirió y a ti cuando fallaste."],
+      nuevo: ["Quiero empezar de nuevo", "Para tu nueva etapa y para la mujer que serás dentro de un año."]
+    };
+    var chips = document.querySelectorAll("#moodChips .chip"), card = document.getElementById("moodCard");
+    chips.forEach(function (c) { c.addEventListener("click", function () {
+      var k = c.getAttribute("data-m"), d = MOOD[k];
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      card.innerHTML = '<img src="img/m_' + k + '.webp" alt="" width="360" height="360"><div><h3>' + esc(d[0]) + '</h3><p>' + esc(d[1]) + '</p><a class="btn small" href="#oferta">Quiero Mis 30 Cartas</a></div>';
+      card.hidden = false; track("ViewContent", { content_name: "Animo " + d[0] });
+    }); });
+    // galería ampliable
+    var imgs = Array.prototype.slice.call(document.querySelectorAll(".peek img")), idx = 0;
+    if (imgs.length) {
+      var lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Página ampliada");
+      lb.innerHTML = '<button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="nx" aria-label="Siguiente">›</button>';
+      document.body.appendChild(lb);
+      var li = lb.querySelector("img"), lc = lb.querySelector("figcaption");
+      function show(i) { idx = (i + imgs.length) % imgs.length; li.src = imgs[idx].src; li.alt = imgs[idx].alt; lc.textContent = imgs[idx].alt + " (" + (idx + 1) + " de " + imgs.length + ")"; }
+      function openLb(i) { show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+      function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+      imgs.forEach(function (im, i) { im.addEventListener("click", function () { openLb(i); }); });
+      lb.querySelector(".x").onclick = closeLb; lb.querySelector(".pv").onclick = function () { show(idx - 1); }; lb.querySelector(".nx").onclick = function () { show(idx + 1); };
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1); });
+      var sx = null; lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
+    }
+  })();
 </script>
 
 </body>
