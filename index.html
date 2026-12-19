@@ -87,7 +87,7 @@ a { color: inherit; }
 .price-note { font-size: 15px; color: var(--ink-soft); margin-top: 14px; }
 .price-note strong { color: var(--ink); font-size: 18px; }
 .hero-art { position: relative; justify-self: center; width: min(100%, 400px); }
-.hero-art img { position: relative; width: 100%; border-radius: 26px; box-shadow: 0 26px 50px rgba(120, 60, 70, .26); border: 4px solid var(--paper); }
+.hero-art img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 22px 28px rgba(120, 60, 70, .30)); }
 .badge { position: absolute; background: var(--paper); border: 1.5px solid var(--gold); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); white-space: nowrap; }
 .badge.b1 { top: 8%; right: -2%; }
 .badge.b2 { bottom: 14%; left: -2%; }
@@ -150,7 +150,7 @@ a { color: inherit; }
 .offer { max-width: 760px; margin: 34px auto 0; background: var(--paper); border: 2px solid var(--gold); border-radius: 28px; padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow); }
 .offer .covers { display: flex; justify-content: center; align-items: flex-end; margin-bottom: 22px; }
 .offer .covers img { width: clamp(78px, 21vw, 118px); margin-inline: 4px; filter: drop-shadow(0 10px 12px rgba(120, 60, 70, .28)); }
-.offer-photo { width: min(100%, 300px); margin: 0 auto 16px; border-radius: 20px; box-shadow: var(--shadow); }
+.offer-photo { width: min(100%, 300px); height: auto; display: block; margin: 0 auto 16px; filter: drop-shadow(0 14px 18px rgba(120, 60, 70, .28)); }
 .letter { max-width: 640px; margin: 34px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 6px 26px 26px 26px; padding: clamp(24px, 5vw, 44px); box-shadow: var(--shadow); font-family: var(--f-italic); font-style: italic; font-size: clamp(21px, 3vw, 25px); line-height: 1.45; text-align: left; }
 .letter p + p { margin-top: 14px; }
 .letter .sign { font-family: var(--f-script); font-style: normal; color: var(--hot); font-size: 24px; }
@@ -229,9 +229,9 @@ footer p { max-width: 70ch; margin-inline: auto; }
 <meta property="og:title" content="El Diario De Una Soltera">
 <meta property="og:description" content="Un espacio para conocerte, amarte y construir la vida que sueñas. Diario interactivo más 3 bonos.">
 <meta property="og:locale" content="es_LA">
-<!-- OG_IMAGE: cuando tengas la dirección final, aquí va la URL completa de img/diario_foto.webp -->
+<!-- OG_IMAGE: cuando tengas la dirección final, aquí va la URL completa de img/diario_new.webp -->
 <meta name="theme-color" content="#FDF1F1">
-<link rel="icon" href="img/rostro.webp">
+<link rel="icon" href="img/rostro_new.webp">
 </head>
 <body>
 <header class="top">
@@ -262,7 +262,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
       </ul>
     </div>
     <div class="hero-art">
-      <img src="img/diario_foto.webp" width="860" height="1032" alt="El Diario De Una Soltera: la portada con la chibi sonriente entre flores, sobre una pila de diarios">
+      <img src="img/diario_new.webp" width="900" height="1376" alt="El Diario De Una Soltera: portada del diario interactivo con una mujer escribiendo entre flores">
       <span class="badge b1">56 páginas</span>
       <span class="badge b2">Interactivo</span>
     </div>
@@ -310,7 +310,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
       <h2 class="h2">56 Páginas Hechas Para Escribir En Ellas</h2>
       <ul class="checks">
         <li>Carta de bienvenida con tu nombre y un índice con enlaces a cada sección.</li>
-        <li>Cinco secciones de 10 páginas cada una, con ilustraciones de la chibi y su gato.</li>
+        <li>Cinco secciones de 10 páginas cada una, con ilustraciones en cada sección.</li>
         <li>Páginas guiadas con preguntas y páginas completamente libres.</li>
         <li>Más de 500 espacios para escribir y marcar, directamente en el archivo.</li>
         <li>Cierre del diario, carta final y certificado de tu proceso.</li>
@@ -373,24 +373,24 @@ footer p { max-width: 70ch; margin-inline: auto; }
     <div class="bonus-grid">
       <article class="bonus">
         <span class="tag">Bono 1</span>
-        <img src="img/cuaderno.webp" width="663" height="1100" alt="Portada del cuaderno Sanando El Corazón Y Subiendo El Estándar">
+        <img src="img/cuaderno_new.webp" width="900" height="1301" alt="Portada del cuaderno Sanando El Corazón Y Subiendo El Estándar">
         <h3>Sanando El Corazón Y Subiendo El Estándar</h3>
         <p>Un cuaderno de trabajo para cerrar la historia con tu ex, escribir tu carta de despedida y definir a tu pareja ideal desde la abundancia, no desde la falta.</p>
         <p class="facts">17 páginas · 12 ejercicios</p>
       </article>
       <article class="bonus">
         <span class="tag">Bono 2</span>
-        <img src="img/cartas.webp" width="718" height="1100" alt="Portada de 30 Cartas Para La Mujer">
-        <h3>30 Cartas Para La Mujer</h3>
-        <p>Una carta para cada estado de ánimo: sola, cansada, con dudas, con miedo, feliz o lista para empezar de nuevo. Eliges la que necesitas y la lees cuando la necesites.</p>
-        <p class="facts">34 páginas · 30 cartas · 9 estados</p>
-      </article>
-      <article class="bonus">
-        <span class="tag">Bono 3</span>
-        <img src="img/guia.webp" width="718" height="1100" alt="Portada de la mini-guía Citas Conmigo Misma y Manual De Supervivencia A Las Red Flags">
+        <img src="img/guia_new.webp" width="900" height="1298" alt="Portada de la mini-guía Citas Conmigo Misma y Manual De Supervivencia A Las Red Flags">
         <h3>Citas Conmigo Misma &amp; Red Flags</h3>
         <p>Seis citas contigo por niveles, de la más fácil a la más atrevida, y un chequeo rápido de señales para decidir mejor a quién le das tu tiempo.</p>
         <p class="facts">6 páginas · 6 citas · 4 señales</p>
+      </article>
+      <article class="bonus">
+        <span class="tag">Bono 3</span>
+        <img src="img/cartas_new.webp" width="900" height="1269" alt="Portada de 30 Cartas Para La Mujer">
+        <h3>30 Cartas Para La Mujer</h3>
+        <p>Una carta para cada estado de ánimo: sola, cansada, con dudas, con miedo, feliz o lista para empezar de nuevo. Eliges la que necesitas y la lees cuando la necesites.</p>
+        <p class="facts">34 páginas · 30 cartas · 9 estados</p>
       </article>
     </div>
   </div>
@@ -464,17 +464,17 @@ footer p { max-width: 70ch; margin-inline: auto; }
     <p class="eyebrow">El pack completo</p>
     <h2 class="h2" style="margin-top:12px">Todo Lo Que Necesitas Para Empezar Hoy</h2>
     <div class="offer">
-      <img class="offer-photo" src="img/diario_foto.webp" width="860" height="1032" alt="El Diario De Una Soltera sobre una pila de diarios">
+      <img class="offer-photo" src="img/diario_new.webp" width="900" height="1376" alt="El Diario De Una Soltera, diario interactivo en PDF">
       <div class="covers">
-        <img src="img/cuaderno.webp" width="663" height="1100" alt="Cuaderno de trabajo">
-        <img src="img/cartas.webp" width="718" height="1100" alt="30 Cartas">
-        <img src="img/guia.webp" width="718" height="1100" alt="Mini-guía">
+        <img src="img/cuaderno_new.webp" width="900" height="1301" alt="Cuaderno de trabajo">
+        <img src="img/guia_new.webp" width="900" height="1298" alt="Mini-guía">
+        <img src="img/cartas_new.webp" width="900" height="1269" alt="30 Cartas">
       </div>
       <ul class="items" style="text-align:left">
         <li><span><b>El Diario De Una Soltera</b></span><span>56 páginas interactivas</span></li>
         <li><span>Bono: Sanando El Corazón Y Subiendo El Estándar</span><span>17 páginas</span></li>
-        <li><span>Bono: 30 Cartas Para La Mujer</span><span>34 páginas</span></li>
         <li><span>Bono: Citas Conmigo Misma &amp; Red Flags</span><span>6 páginas</span></li>
+        <li><span>Bono: 30 Cartas Para La Mujer</span><span>34 páginas</span></li>
       </ul>
       <div class="price">
         <div class="num" data-price>USD 17,99</div>
@@ -537,7 +537,7 @@ footer p { max-width: 70ch; margin-inline: auto; }
 <!-- 12. CTA final -->
 <section class="band alt final">
   <div class="wrap">
-    <div class="face"><img src="img/rostro.webp" width="420" height="420" alt="La chibi del diario, con moño rosa"></div>
+    <div class="face"><img src="img/rostro_new.webp" width="420" height="420" alt="Ilustración de una mujer con moño rosa escribiendo en su diario"></div>
     <h2>Tu Vida No Empieza Cuando Llega Alguien. Empieza Hoy.</h2>
     <p class="lede" style="margin:18px auto 0">Abre una página, escribe la primera línea y deja que el resto vaya apareciendo.</p>
     <div class="cta-row" style="justify-content:center">
